@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" data-sky="night">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>YourStars: meet the people born under your sky</title>
+		<meta
+			name="description"
+			content="Enter the moment you were born. See where every planet stood, how rare that is, and talk with people who share it."
+		/>
+		<meta name="theme-color" content="#050b1f" />
+		<meta property="og:title" content="Meet the people born under your sky" />
+		<meta property="og:description" content="See where every planet stood when you were born, how rare that is, and who else has it." />
+		<meta property="og:image" content="https://yourstars.vercel.app/icons/share.png" />
+		<meta property="og:type" content="website" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<script>
+			// The right sky from the first frame. session.jsx works out the exact one and remembers it.
+			try {
+				var hour = new Date().getHours()
+				var guess = hour < 5 || hour > 18 ? 'night' : hour < 8 ? 'dawn' : hour < 17 ? 'day' : 'dusk'
+				document.documentElement.dataset.sky = localStorage.getItem('yourstars.sky') || guess
+			} catch (e) {}
+		</script>
+		<link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="/icons/icon-192.png" />
+		<link rel="manifest" href="/manifest.json" />
+	</head>
+	<body>
+		<div id="root"></div>
+		<script type="module" src="/src/main.jsx"></script>
+	</body>
+</html>
