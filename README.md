@@ -14,17 +14,20 @@ Meet the people born under your sky. Enter when and where you were born, see you
 
 ## Run it locally
 
-You need Node 20.19 or newer and a local MongoDB.
+You need [Node](https://nodejs.org) 20.19 or newer. Nothing else.
 
 ```bash
-cd server && npm install && cp .env.example .env && npm run dev
+node local.mjs
 ```
 
-```bash
-cd front && npm install && npm run dev
-```
+This installs what is missing and starts the API and the website, which opens on http://localhost:3006. The first run also downloads MongoDB and can take a few minutes. Ctrl+C stops everything.
 
-The site opens on http://localhost:5173 and talks to the API on http://localhost:3333.
+- The database is a throwaway one with 80 sample people. It is wiped each time you stop, and it can never reach the live data.
+- Google sign-in is the real one. It works on `localhost` because that is in Firebase's authorised domains.
+- To test as two people, sign in with a second Google account in a private window.
+- Changes to the website show up straight away. After changing `server/`, stop and start again.
+
+To run the API against your own MongoDB instead, copy `server/.env.example` to `server/.env`, then run `npm run dev` in `server/` and in `front/`.
 
 ## Tests
 

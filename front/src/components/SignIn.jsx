@@ -6,6 +6,7 @@ const HELP = {
 	'auth/popup-blocked': 'Your browser blocked the Google window. Allow pop-ups for this site and try again.',
 	'auth/network-request-failed': 'Could not reach Google. Check your connection and try again.',
 	'auth/unauthorized-domain': 'Sign-in is not set up for this address yet.',
+	'auth/internal-error': 'Google’s sign-in could not load. An ad blocker may be stopping it. Allow this site and try again.',
 }
 
 export default function SignIn({ children = 'Sign in with Google', quiet = false }) {
@@ -28,7 +29,7 @@ export default function SignIn({ children = 'Sign in with Google', quiet = false
 		try {
 			await signIn()
 		} catch (err) {
-			if (!QUIET.includes(err.code)) setError(HELP[err.code] || 'Google sign-in did not work. Try again in a moment.')
+			if (!QUIET.includes(err.code)) setError(HELP[err.code] || `Google sign-in did not work. Try again in a moment.${err.code ? ` (${err.code})` : ''}`)
 		}
 		setBusy(false)
 	}
