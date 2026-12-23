@@ -1,0 +1,110 @@
+/* The four skies. Each page wears one: the light at someone's birth, or the light outside now.
+   sky-1 is overhead, sky-5 is the glow on the horizon, ground is everything below it. */
+@property --sky-1 { syntax: '<color>'; inherits: true; initial-value: #050b1f; }
+@property --sky-2 { syntax: '<color>'; inherits: true; initial-value: #0c1a40; }
+@property --sky-3 { syntax: '<color>'; inherits: true; initial-value: #17306d; }
+@property --sky-4 { syntax: '<color>'; inherits: true; initial-value: #24489a; }
+@property --sky-5 { syntax: '<color>'; inherits: true; initial-value: #3560b8; }
+@property --ground { syntax: '<color>'; inherits: true; initial-value: #081024; }
+@property --ground-2 { syntax: '<color>'; inherits: true; initial-value: #101c3e; }
+@property --panel { syntax: '<color>'; inherits: true; initial-value: #15244d; }
+@property --ink { syntax: '<color>'; inherits: true; initial-value: #eaf0ff; }
+@property --soft { syntax: '<color>'; inherits: true; initial-value: #a9b6da; }
+@property --accent { syntax: '<color>'; inherits: true; initial-value: #ff9075; }
+@property --accent-ink { syntax: '<color>'; inherits: true; initial-value: #1a0d12; }
+
+:root[data-sky=day] {
+	color-scheme: light;
+	--sky-1: #1565ae;
+	--sky-2: #2f86cf;
+	--sky-3: #5ba8e4;
+	--sky-4: #8fcbf0;
+	--sky-5: #d9f0fb;
+	--ground: #fbe3b4;
+	--ground-2: #f3d08c;
+	--panel: #fff4d9;
+	--ink: #14213d;
+	--soft: #4c4a55;
+	--accent: #c2310d;
+	--accent-ink: #ffffff;
+	--glow-ink: #0d2447;
+	--zenith-ink: #ffffff;
+	--zenith-flat: #1565ae;
+	--ground-flat: #fbe3b4;
+}
+
+:root[data-sky=dawn] {
+	color-scheme: light;
+	--sky-1: #3d478c;
+	--sky-2: #8064a6;
+	--sky-3: #dd7f96;
+	--sky-4: #f8ab8b;
+	--sky-5: #ffdfb3;
+	--ground: #ffe4d6;
+	--ground-2: #f9c4ae;
+	--panel: #fff4ed;
+	--ink: #33132f;
+	--soft: #6a4860;
+	--accent: #b3203f;
+	--accent-ink: #ffffff;
+	--glow-ink: #33132f;
+	--zenith-ink: #ffffff;
+	--zenith-flat: #3d478c;
+	--ground-flat: #ffe4d6;
+}
+
+:root[data-sky=dusk] {
+	color-scheme: dark;
+	--sky-1: #2a1753;
+	--sky-2: #641f63;
+	--sky-3: #b0305c;
+	--sky-4: #ec6a45;
+	--sky-5: #ffba4d;
+	--ground: #2b0f22;
+	--ground-2: #421a33;
+	--panel: #4a1e39;
+	--ink: #ffe9d4;
+	--soft: #d9b3ab;
+	--accent: #ff9a5a;
+	--accent-ink: #2b0f22;
+	--glow-ink: #2b0f22;
+	--zenith-ink: #ffffff;
+	--zenith-flat: #2a1753;
+	--ground-flat: #2b0f22;
+}
+
+:root,
+:root[data-sky=night] {
+	color-scheme: dark;
+	--sky-1: #050b1f;
+	--sky-2: #0c1a40;
+	--sky-3: #17306d;
+	--sky-4: #24489a;
+	--sky-5: #3560b8;
+	--ground: #081024;
+	--ground-2: #101c3e;
+	--panel: #15244d;
+	--ink: #eaf0ff;
+	--soft: #a9b6da;
+	--accent: #ff9075;
+	--accent-ink: #1a0d12;
+	--glow-ink: #ffffff;
+	--zenith-ink: #ffffff;
+	--zenith-flat: #050b1f;
+	--ground-flat: #081024;
+}
+
+:root {
+	--display: 'Rozha One', 'Abril Fatface', Georgia, serif;
+	--text: 'Anek Latin Variable', 'Anek Latin', system-ui, sans-serif;
+	--gutter: max(5vw, 18px);
+	--wide: 1180px;
+	--radius: 10px;
+	--nav: 68px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	:root.ready {
+		transition: --sky-1 0.7s, --sky-2 0.7s, --sky-3 0.7s, --sky-4 0.7s, --sky-5 0.7s, --ground 0.7s, --ground-2 0.7s, --panel 0.7s, --ink 0.7s, --soft 0.7s, --accent 0.7s, --accent-ink 0.7s;
+	}
+}
