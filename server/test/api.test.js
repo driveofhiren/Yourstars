@@ -45,6 +45,11 @@ after(async () => {
 	server.close()
 })
 
+test('the status page says whether the database works, and nothing else', async () => {
+	const { status, body } = await call(null, 'GET', '/')
+	assert.deepEqual([status, body], [200, { name: 'YourStars API', database: 'connected' }])
+})
+
 test('nothing personal is public', async () => {
 	for (const path of ['/me', '/people', '/users', '/user/asha', '/circles/recent', '/circles/sun-in-aquarius', '/chatrooms']) {
 		assert.equal((await call(null, 'GET', path)).status, 401, path)

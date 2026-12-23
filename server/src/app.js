@@ -1,6 +1,6 @@
 const express = require('express')
 const cors = require('cors')
-const { connect } = require('./db')
+const { connect, databaseStatus } = require('./db')
 const { requireUser, verifyFirebaseToken } = require('./auth')
 
 function createApp({ verify = verifyFirebaseToken } = {}) {
@@ -9,7 +9,11 @@ function createApp({ verify = verifyFirebaseToken } = {}) {
 	app.use(cors())
 	app.use(express.json({ limit: '20kb' }))
 
-	app.get('/', (req, res) => res.json({ ok: true, name: 'YourStars API' }))
+	// Open this after a deploy to see whether the database setting works. It says nothing else.
+	app.get('/', async (req, res) => {
+		const database = await databaseStatus()
+		res.status(database === 'connected' ? 200 : 503).json({ name: 'YourStars API', database })
+	})
 
 	// Everything below needs a signed-in person. Nothing personal is public.
 	app.use(requireUser(verify))

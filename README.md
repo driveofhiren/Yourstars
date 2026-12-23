@@ -64,7 +64,7 @@ Set these in Vercel under Project settings, Environment Variables. Never commit 
 
 ## API
 
-`GET /` is public. Everything else needs `Authorization: Bearer <Firebase ID token>`.
+`GET /` is public and says whether the database is connected. Everything else needs `Authorization: Bearer <Firebase ID token>`.
 
 | Route | What it does |
 | --- | --- |
